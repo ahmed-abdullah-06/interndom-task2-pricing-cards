@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#4f46e5" />
+  <meta
+    name="description"
+    content="Nova pricing — simple, transparent plans for freelancers, growing teams, and companies. Save 20% with yearly billing."
+  />
+  <title>Pricing — Nova | Plans for every stage</title>
+  <link
+    rel="icon"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='6' fill='%234f46e5'/%3E%3Cpath d='M13.5 3 5 14h5l-1 7 9-11h-5l1-7Z' fill='white'/%3E%3C/svg%3E"
+  />
+
+  <!-- Font (falls back to the system font stack if it cannot load) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="page">
+    <!-- ================= Hero ================= -->
+    <header class="hero">
+      <div class="brand">
+        <span class="brand__mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="currentColor">
+            <path d="M13.5 2 4 13.5h6L9.5 22 20 10h-6.5L13.5 2Z" />
+          </svg>
+        </span>
+        <span class="brand__name">Nova</span>
+      </div>
+
+      <p class="eyebrow">Pricing</p>
+      <h1>Plans that <em>grow</em> with your team</h1>
+      <p class="hero__sub">
+        Start for free, upgrade when you need more. Every paid plan includes a
+        14-day free trial — no credit card required.
+      </p>
+
+      <!-- Billing period switch -->
+      <div class="billing" role="group" aria-label="Billing period">
+        <button
+          type="button"
+          class="billing__opt is-active"
+          data-billing="monthly"
+          aria-pressed="true"
+        >
+          Monthly
+        </button>
+
+        <button
+          type="button"
+          class="switch"
+          id="billing-toggle"
+          role="switch"
+          aria-checked="false"
+          aria-label="Yearly billing"
+        >
+          <span class="switch__thumb" aria-hidden="true"></span>
+        </button>
+
+        <button
+          type="button"
+          class="billing__opt"
+          data-billing="yearly"
+          aria-pressed="false"
+        >
+          Yearly <span class="save-pill">Save 20%</span>
+        </button>
+      </div>
+      <p class="billing__note" id="billing-note">
+        Switch to yearly and save 20% on every paid plan.
+      </p>
+    </header>
+
+    <!-- ================= Plans ================= -->
+    <main>
+      <div class="toolbar">
+        <div class="filters" role="group" aria-label="Filter plans by category">
+          <button type="button" class="filter is-active" data-filter="all" aria-pressed="true">
+            All
+          </button>
+          <button type="button" class="filter" data-filter="basic" aria-pressed="false">
+            Basic
+          </button>
+          <button type="button" class="filter" data-filter="premium" aria-pressed="false">
+            Premium
+          </button>
+        </div>
+      </div>
+
+      <!-- Cards are rendered by script.js from the PLANS array -->
+      <section class="cards" id="cards" aria-label="Pricing plans"></section>
+
+      <p class="empty" id="empty" hidden>No plans match this filter.</p>
+
+      <noscript>
+        <p class="noscript">
+          This page needs JavaScript enabled to render the pricing cards.
+        </p>
+      </noscript>
+    </main>
+
+    <!-- ================= Footer ================= -->
+    <footer class="footer">
+      <p>
+        Prices in USD. Cancel anytime. &copy; <span id="year">2026</span> Nova —
+        built for the Interndom Frontend Development internship.
+      </p>
+    </footer>
+  </div>
+
+  <!-- Toast + screen-reader live region -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <p class="sr-only" id="live" aria-live="polite"></p>
+
+  <script src="script.js"></script>
+</body>
+</html>
